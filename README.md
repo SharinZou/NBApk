@@ -2,7 +2,8 @@
 
 同一提示词下，6 个不同 Agent / 编排模式独立生成的单文件 HTML NBA 篮球游戏实战对抗，包含 **全量源码审计（32,228 行）**、**实机多回合试玩验证**、**7 维度量化横评报告**、**6 份 Round 2 专属迭代提示词**，以及**可持续多轮次迭代的展示与试玩竞技场网站**。
 
-- **展示与评测网站入口**：`./showcase/index.html`（根路径 `/` 自动跳转）
+- **在线评测与试玩展示网站（Vercel）**：https://nbapk.vercel.app
+- **本地展示网站入口**：`./showcase/index.html`（根路径 `/` 自动跳转）
 - **完整量化横评报告**：[evaluation_report.md](./evaluation_report.md)
 
 ## Round 1（v1.0）综合排行榜 & 线上直达
