@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/showcase/index.html",
+      "permanent": false
+    }
+  ]
+}

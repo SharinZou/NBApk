@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NBApk · 单文件 NBA 游戏 Agent 多维度评测竞技场</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 顶部广播级吸顶导航 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">NBA<span>PK</span></div>
+        <div class="brand-text">
+          <h1 id="project-title">NBApk · 单文件 NBA 游戏 Agent 竞技场</h1>
+          <p id="project-subtitle">同一提示词 · 6 大 Agent 实战对抗 · 全量源码审计 + 实机试玩量化横评</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <label class="round-picker" for="round-select">
+          <span>评测轮次</span>
+          <select id="round-select" aria-label="切换评测轮次"></select>
+        </label>
+        <a class="btn btn-ghost" id="btn-pk-repo" href="https://github.com/SharinZou/NBApk" target="_blank" rel="noopener">🐙 PK 仓库</a>
+        <button type="button" class="btn btn-ghost" id="btn-open-report">📄 完整横评报告</button>
+        <button type="button" class="btn btn-gold" id="btn-open-evolution">📈 多轮进化追踪</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 概览 KPI & 本轮摘要 -->
+    <section class="hero-panel">
+      <div class="hero-left">
+        <div class="pill-row">
+          <span class="pill pill-live" id="round-version-pill">ROUND 1 · v1.0</span>
+          <span class="pill" id="round-date-pill">2026-12-01</span>
+          <span class="pill pill-ok">全部 6 作 0 控制台报错</span>
+        </div>
+        <h2 class="hero-heading">多维度量化横评 · 源码级取证与实机试玩平台</h2>
+        <p class="hero-summary" id="round-summary"></p>
+        <ul class="insight-list" id="round-insights"></ul>
+      </div>
+
+      <div class="kpi-grid" id="kpi-grid"></div>
+    </section>
+
+    <!-- 多维度可视化对比区 -->
+    <section class="section-block" id="analytics-section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">VISUAL ANALYTICS</span>
+          <h2>7 维度雷达图叠加 & 分项对比</h2>
+        </div>
+        <div class="radar-quick-actions">
+          <button type="button" class="btn btn-xs" id="btn-radar-top3">仅看前 3 名</button>
+          <button type="button" class="btn btn-xs" id="btn-radar-camps">双阵营榜首 PK</button>
+          <button type="button" class="btn btn-xs" id="btn-radar-all">全选 6 作</button>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="card radar-card">
+          <div class="card-subhead">
+            <span>原生 SVG 七维能力雷达（点击下方图例切换叠加作品）</span>
+            <span class="muted" id="radar-selected-count">已选 3 款</span>
+          </div>
+          <div class="radar-stage">
+            <svg id="radar-svg" viewBox="0 0 540 430" role="img" aria-label="7维度雷达对比图"></svg>
+          </div>
+          <div class="radar-legend" id="radar-legend"></div>
+        </div>
+
+        <div class="card dim-card">
+          <div class="card-subhead">
+            <span>单维度横向排行</span>
+            <select id="dim-select" class="mini-select" aria-label="选择单维度对比"></select>
+          </div>
+          <p class="dim-desc" id="dim-desc"></p>
+          <div class="dim-bars" id="dim-bars"></div>
+
+          <div class="camp-split-box" id="camp-split-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 可排序排行榜总表 -->
+    <section class="section-block" id="leaderboard-section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">QUANTITATIVE LEADERBOARD</span>
+          <h2>综合量化排行榜（点击表头可按任意维度排序）</h2>
+        </div>
+        <div class="filter-tabs" role="tablist" aria-label="按技术阵营筛选">
+          <button type="button" class="tab-btn active" data-camp="all">全部作品 (6)</button>
+          <button type="button" class="tab-btn" data-camp="webgl">Three.js 3D (3)</button>
+          <button type="button" class="tab-btn" data-camp="canvas2d">零依赖 Canvas 2D (3)</button>
+        </div>
+      </div>
+
+      <div class="table-wrap card">
+        <table class="leaderboard-table" id="leaderboard-table">
+          <thead>
+            <tr>
+              <th data-sort="rank" class="sortable">排名</th>
+              <th>参赛作品 / Agent</th>
+              <th>渲染阵营</th>
+              <th data-sort="lines" class="sortable num">代码行数</th>
+              <th data-sort="gameplay" class="sortable num">玩法物理<small>20%</small></th>
+              <th data-sort="controls" class="sortable num">操控反馈<small>15%</small></th>
+              <th data-sort="ai" class="sortable num">AI战术<small>15%</small></th>
+              <th data-sort="visuals" class="sortable num">视觉演出<small>15%</small></th>
+              <th data-sort="audio" class="sortable num">音效氛围<small>10%</small></th>
+              <th data-sort="rules" class="sortable num">规则深度<small>10%</small></th>
+              <th data-sort="engineering" class="sortable num">工程稳定<small>15%</small></th>
+              <th data-sort="total" class="sortable num active-sort">加权总分</th>
+              <th>快捷操作</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6 款作品试玩与迭代卡片 -->
+    <section class="section-block" id="gallery-section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">PLAYABLE CONTENDERS &amp; NEXT-ITERATION PROMPTS</span>
+          <h2>参赛作品实机试玩 &amp; 专属 Round 2 迭代提示词</h2>
+        </div>
+        <div class="muted">提示：页内试玩采用按需单实例沙盒加载，切换或关闭时自动释放 WebGL 显存与音频上下文。</div>
+      </div>
+
+      <div class="cards-grid" id="cards-grid"></div>
+    </section>
+
+    <!-- 底部扩展指引 -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <strong>NBApk Agent Benchmark Arena</strong> · 面向持续迭代设计的零构建展示平台
+        </div>
+        <div class="footer-note">
+          后续新增 Round 2 / Round 3 时，只需向 <code>showcase/data/rounds.js</code> 的 <code>ARENA_DATA.rounds</code> 追加轮次对象即可自动更新榜单与跨轮趋势。
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 页内沉浸式试玩 Modal -->
+  <div class="modal-backdrop hidden" id="play-modal" role="dialog" aria-modal="true" aria-labelledby="play-modal-title">
+    <div class="modal-shell play-shell">
+      <div class="modal-header">
+        <div class="play-header-left">
+          <span class="pill pill-live" id="play-modal-camp">Three.js 3D</span>
+          <h3 id="play-modal-title">游戏试玩</h3>
+          <span class="muted" id="play-modal-meta"></span>
+        </div>
+        <div class="play-header-actions">
+          <select id="play-switcher" class="mini-select" aria-label="在试玩窗快速切换作品"></select>
+          <select id="play-source" class="mini-select" aria-label="切换试玩版本来源">
+            <option value="archive">归档快照 (本轮锁定)</option>
+            <option value="live">Vercel 线上最新版</option>
+          </select>
+          <button type="button" class="btn btn-xs" id="btn-play-reload">↻ 重载</button>
+          <a class="btn btn-xs btn-gold" id="btn-play-live" href="#" target="_blank" rel="noopener">🌐 Vercel 线上</a>
+          <a class="btn btn-xs" id="btn-play-repo" href="#" target="_blank" rel="noopener">🐙 GitHub</a>
+          <button type="button" class="btn btn-xs btn-danger" id="btn-play-close">✕ 关闭释放</button>
+        </div>
+      </div>
+      <div class="play-stage">
+        <iframe id="play-iframe" title="NBA 单文件游戏实机沙盒" src="about:blank" allowfullscreen></iframe>
+      </div>
+      <div class="play-footer">
+        <span>💡 若键盘操控无响应，请先点击一次游戏画面获取焦点；按 <code>Esc</code> 可调用游戏内暂停/统计面板。</span>
+        <button type="button" class="btn btn-xs" id="btn-play-inspect">📋 查看本作源码细评 &amp; 迭代提示词</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 单作品源码细评 + Round 2 迭代提示词抽屉 Modal -->
+  <div class="modal-backdrop hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="modal-shell detail-shell">
+      <div class="modal-header">
+        <div>
+          <span class="pill pill-live" id="detail-badge">RANK #1</span>
+          <h3 id="detail-modal-title">作品细评</h3>
+        </div>
+        <div class="play-header-actions">
+          <button type="button" class="btn btn-xs btn-gold" id="btn-detail-play">▶ 页内试玩</button>
+          <a class="btn btn-xs btn-cyan" id="btn-detail-live" href="#" target="_blank" rel="noopener">🌐 Vercel 线上</a>
+          <a class="btn btn-xs" id="btn-detail-repo" href="#" target="_blank" rel="noopener">🐙 GitHub 仓库</a>
+          <button type="button" class="btn btn-xs btn-danger" id="btn-detail-close">✕ 关闭</button>
+        </div>
+      </div>
+      <div class="modal-body" id="detail-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 完整横评报告 Modal -->
+  <div class="modal-backdrop hidden" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+    <div class="modal-shell detail-shell">
+      <div class="modal-header">
+        <div>
+          <span class="pill pill-live">FULL EVALUATION REPORT</span>
+          <h3 id="report-modal-title">完整多维度量化横评报告</h3>
+        </div>
+        <div class="play-header-actions">
+          <a class="btn btn-xs" href="../evaluation_report.md" target="_blank" rel="noopener">↗ 打开原始 Markdown</a>
+          <button type="button" class="btn btn-xs btn-danger" id="btn-report-close">✕ 关闭</button>
+        </div>
+      </div>
+      <div class="modal-body" id="report-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 多轮进化趋势 Modal -->
+  <div class="modal-backdrop hidden" id="evolution-modal" role="dialog" aria-modal="true" aria-labelledby="evolution-modal-title">
+    <div class="modal-shell detail-shell">
+      <div class="modal-header">
+        <div>
+          <span class="pill pill-live">MULTI-ROUND EVOLUTION</span>
+          <h3 id="evolution-modal-title">跨轮次进化趋势追踪（Round 1 → Round N）</h3>
+        </div>
+        <button type="button" class="btn btn-xs btn-danger" id="btn-evolution-close">✕ 关闭</button>
+      </div>
+      <div class="modal-body" id="evolution-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 全局 Toast 通知 -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data/rounds.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
